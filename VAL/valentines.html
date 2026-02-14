@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mosh’s Gold Valentine 👑</title>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+    
+    body { 
+        height: 100vh; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        overflow: hidden; 
+        color: #f1d279; /* Soft Gold */
+        text-align: center; 
+        position: relative; 
+        background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%); 
+        transition: 0.5s;
+        touch-action: manipulation;
+    }
+
+    /* Floating Gold Dust Effect */
+    body::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+        opacity: 0.3;
+        pointer-events: none;
+    }
+
+    .card { 
+        background: rgba(255, 255, 255, 0.03); 
+        backdrop-filter: blur(15px); 
+        padding: 30px 20px; 
+        border-radius: 20px; 
+        width: 90%; 
+        max-width: 400px; 
+        border: 1px solid rgba(212, 175, 55, 0.3); /* Gold border */
+        box-shadow: 0 10px 40px rgba(0,0,0,0.8); 
+        position: relative;
+        z-index: 10;
+    }
+
+    h1 { font-size: 1.6rem; color: #d4af37; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); margin-bottom: 20px; }
+    p { font-size: 1.1rem; line-height: 1.4; margin-bottom: 20px; color: #e0e0e0; }
+
+    input { 
+        padding: 15px; 
+        border-radius: 30px; 
+        border: 1px solid #d4af37; 
+        margin-bottom: 20px; 
+        width: 100%; 
+        text-align: center; 
+        font-size: 1rem;
+        outline: none;
+        background: #111;
+        color: #d4af37;
+    }
+
+    button { 
+        padding: 12px 25px; 
+        margin: 10px 5px; 
+        border: none; 
+        border-radius: 30px; 
+        cursor: pointer; 
+        font-weight: 700;
+        transition: 0.3s;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .primary { 
+        background: linear-gradient(45deg, #d4af37, #f1d279); 
+        color: #000; 
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); 
+    }
+    
+    .primary:hover { transform: scale(1.05); box-shadow: 0 0 20px #d4af37; }
+
+    .secondary { 
+        background: transparent; 
+        border: 1px solid #d4af37; 
+        color: #d4af37; 
+    }
+    
+    #noBtn { transition: 0.1s ease-out; z-index: 999; }
+
+    .hidden { display: none; }
+    
+    /* Gold Hearts */
+    .heart { position: absolute; font-size: 22px; animation: floatUp 4s linear forwards; pointer-events: none; color: #d4af37; }
+    
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    .confetti { position: absolute; width: 6px; height: 6px; animation: fall 3s linear forwards; pointer-events: none; }
+    @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Mosh’s Valentine ⚜️</h1>
+    <div id="intro">
+        <p>Who am I granting access to today? 👑</p>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <br>
+        <button class="primary" onclick="startExperience()">Unlock</button>
+    </div>
+    <div id="content" class="hidden">
+        <p id="message"></p>
+        <div id="buttons"></div>
+    </div>
+    <br>
+    <p style="font-size: 0.7rem; opacity: 0.6; color: #d4af37;" id="musicHint">Tap for the soundtrack of luxury 🎵</p>
+    <button class="secondary" style="padding: 8px 15px; font-size: 0.8rem;" onclick="toggleMusic()">Music</button>
+</div>
+
+<audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"></audio>
+<audio id="celebrateSound" src="https://assets.mixkit.co/sfx/preview/mixkit-happy-bells-notification-937.mp3"></audio>
+<audio id="bgMusic" loop src="https://assets.mixkit.co/music/preview/mixkit-romantic-love-1127.mp3"></audio>
+
+<script>
+let userName = "";
+let step = 0;
+
+const message = document.getElementById("message");
+const buttons = document.getElementById("buttons");
+const clickSound = document.getElementById("clickSound");
+const celebrateSound = document.getElementById("celebrateSound");
+const bgMusic = document.getElementById("bgMusic");
+
+function startExperience(){
+    userName = document.getElementById("nameInput").value.trim() || "VIP";
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("content").classList.remove("hidden");
+    message.innerHTML = `${userName}, Mosh says: I was going to get you something sweet... 😏<br><br>but then I remembered — you already have me.`;
+    buttons.innerHTML = `<button class="primary" onclick="nextStep()">Excuse me?!</button>`;
+}
+
+function nextStep(){
+    clickSound.play();
+    step++;
+    if(step===1){
+        message.innerHTML = `Mosh says: Don’t act surprised, ${userName}. 💅✨<br><br>I’m the limited edition package.<br>This is a premium subscription.`;
+        buttons.innerHTML = `<button class="primary" onclick="nextStep()">Upgrade?</button>`;
+    }
+    else if(step===2){
+        message.innerHTML = `Mosh’s Gold Upgrade includes:<br><br>✨ Unlimited hugs 🤗<br>✨ 24/7 flirting 😌<br>✨ Free kisses (terms apply 💋)<br><br>So ${userName}... will you be Mosh's Valentine?`;
+        buttons.innerHTML = `<div style="min-height: 60px; position: relative;"><button class="primary" onclick="accept()">YES 😘</button><button class="secondary" id="noBtn">No 😏</button></div>`;
+        setupNoButton();
+    }
+}
+
+function setupNoButton() {
+    const noBtn = document.getElementById("noBtn");
+    const moveBtn = (e) => {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    };
+    noBtn.addEventListener("mouseover", moveBtn);
+    noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault(); 
+        moveBtn();
+    });
+}
+
+function accept(){
+    celebrateSound.play();
+    if(navigator.vibrate) navigator.vibrate([100, 50, 100]);
+    message.innerHTML = `<span style="color: #d4af37">✨ DEAL SEALED, ${userName}! ✨</span><br><br>You are officially Mosh’s Valentine.<br>No refunds. No returns. Only kisses. 😘🔥<br><br>Happy Valentine’s Day ❤️`;
+    buttons.innerHTML = `<button class="primary" onclick="resetExperience()">Replay 😏</button>`;
+    createHearts(40);
+    createConfetti(60);
+}
+
+function resetExperience() {
+    step = 0;
+    document.getElementById("intro").classList.remove("hidden");
+    document.getElementById("content").classList.add("hidden");
+    document.getElementById("nameInput").value = "";
+    const noBtn = document.getElementById("noBtn");
+    if(noBtn) noBtn.style.position = "static";
+}
+
+function createHearts(amount){
+    for(let i=0; i<amount; i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = ["✨","🟡","👑","💖"][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+
+function createConfetti(amount){
+    for(let i=0; i<amount; i++){
+        const c = document.createElement("div");
+        c.classList.add("confetti");
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-10px";
+        // Gold and Silver confetti
+        const colors = ['#d4af37', '#f1d279', '#ffffff', '#b8860b'];
+        c.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDuration = (Math.random() * 2 + 1) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+
+function toggleMusic(){
+    if(bgMusic.paused){ 
+        bgMusic.play().catch(() => alert("Click screen first!"));
+        document.getElementById("musicHint").innerHTML = "Music is ON 🎵";
+    } else { 
+        bgMusic.pause();
+        document.getElementById("musicHint").innerHTML = "Music is OFF 🔇";
+    }
+}
+</script>
+
+</body>
+</html>
